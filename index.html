@@ -493,13 +493,13 @@
       return {
         'Dec-2026': {
           rows: [
-            { cmp: 'Ambikapur', total: 1704, received: 1100, notGen: 592, ownerInvPending: 12, approved: 1014, pending: 86, pendingPct: 7.82, approvePct: 92.18, finalStatusPct: 64.55 },
+            { cmp: 'Ambikapur', total: 1704, received: 1123, notGen: 569, ownerInvPending: 12, approved: 1034, pending: 89, pendingPct: 7.93, approvePct: 92.07, finalStatusPct: 65.90 },
             { cmp: 'Bilaspur', total: 1522, received: 1095, notGen: 399, ownerInvPending: 28, approved: 1065, pending: 30, pendingPct: 2.74, approvePct: 97.26, finalStatusPct: 71.94 },
             { cmp: 'Durg Bhilainagar', total: 1157, received: 879, notGen: 268, ownerInvPending: 10, approved: 838, pending: 41, pendingPct: 4.66, approvePct: 95.34, finalStatusPct: 75.97 },
             { cmp: 'Jagdalpur', total: 1758, received: 1229, notGen: 525, ownerInvPending: 4, approved: 922, pending: 307, pendingPct: 24.98, approvePct: 75.02, finalStatusPct: 69.91 },
             { cmp: 'Raipur', total: 1532, received: 1257, notGen: 243, ownerInvPending: 32, approved: 1127, pending: 130, pendingPct: 10.34, approvePct: 89.66, finalStatusPct: 82.05 },
           ],
-          total: { cmp: 'Total', total: 7673, received: 5560, notGen: 2027, ownerInvPending: 86, approved: 4966, pending: 594, pendingPct: 10.68, approvePct: 89.32, finalStatusPct: 72.46 },
+          total: { cmp: 'Total', total: 7673, received: 5583, notGen: 2004, ownerInvPending: 86, approved: 4986, pending: 597, pendingPct: 10.69, approvePct: 89.31, finalStatusPct: 64.98 },
           hasNotGen: true,
           hasOwnerInv: true,
         },
@@ -1120,9 +1120,9 @@
         'Upload your Excel workbook to explore, search, and filter all Main Sheet records.';
       document.getElementById('mcnStatusSummary').textContent = '2 MCN Rows Loaded';
       const sourceEl = document.getElementById('sourceFileName');
-      if (sourceEl) sourceEl.textContent = 'Billpro vs IEM Bill Pendency status on date.xlsx';
+      if (sourceEl) sourceEl.textContent = 'Billpro vs IEM Bill Pendency status on date_5.xlsx';
       const lastUpdatedEl = document.getElementById('lastUpdatedTime');
-      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Default Pre-loaded Snapshot (Dec-2026)';
+      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Default Pre-loaded Snapshot (date_5 · Dec-2026)';
 
       document.querySelectorAll('.month-pill').forEach((p) => {
         const isActive = p.dataset.month === state.selectedMonth;
