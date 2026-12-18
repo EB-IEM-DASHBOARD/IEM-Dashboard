@@ -108,6 +108,10 @@
                 Live Ready
               </span>
             </div>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+              Source: <span id="sourceFileName" class="font-medium text-slate-700">Billpro vs IEM Bill Pendency status on date.xlsx</span>
+              &bull; <span id="lastUpdatedTime">Updated Snapshot (Dec-2026)</span>
+            </p>
           </div>
         </div>
 
@@ -179,6 +183,31 @@
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Drag & Drop Excel File Upload Bar -->
+    <section id="excelDropZone" class="bg-white rounded-2xl border-2 border-dashed border-slate-300 hover:border-indigo-400 p-4 sm:p-5 transition-all card-shadow cursor-pointer">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Upload Excel Workbook (.xlsx / .xls)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Drag &amp; drop <span class="font-medium text-slate-700">Billpro vs IEM Bill Pendency status on date.xlsx</span> here, or click to browse.
+              Auto-parses <span class="font-medium text-slate-700">Summery</span>, <span class="font-medium text-slate-700">Main Sheet</span> &amp; <span class="font-medium text-slate-700">MCN Rcom Bill</span> live in your browser.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="excelFileInput" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors cursor-pointer">
+            <i data-lucide="folder-open" class="w-4 h-4"></i>
+            Choose File
+          </label>
+          <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        </div>
+      </div>
+    </section>
 
     <!-- TAB 1: OVERVIEW & SUMMARY -->
     <section id="tab-overview" class="tab-panel space-y-6">
@@ -484,7 +513,7 @@
 
   <script>
     /*************************************************************************
-     * 1. DEFAULT PRE-LOADED DATA (Snapshot from Jul-2026 to Dec-2026)
+     * 1. DEFAULT PRE-LOADED DATA (Updated Dec-2026 Snapshot)
      *************************************************************************/
     const CMP_LIST = ['Ambikapur', 'Bilaspur', 'Durg Bhilainagar', 'Jagdalpur', 'Raipur'];
     const MONTH_ORDER = ['Jul-2026', 'Aug-2026', 'Sep-2026', 'Oct-2026', 'Nov-2026', 'Dec-2026'];
@@ -493,13 +522,13 @@
       return {
         'Dec-2026': {
           rows: [
-            { cmp: 'Ambikapur', total: 1704, received: 1123, notGen: 569, ownerInvPending: 12, approved: 1034, pending: 89, pendingPct: 7.93, approvePct: 92.07, finalStatusPct: 65.90 },
-            { cmp: 'Bilaspur', total: 1522, received: 1095, notGen: 399, ownerInvPending: 28, approved: 1065, pending: 30, pendingPct: 2.74, approvePct: 97.26, finalStatusPct: 71.94 },
-            { cmp: 'Durg Bhilainagar', total: 1157, received: 879, notGen: 268, ownerInvPending: 10, approved: 838, pending: 41, pendingPct: 4.66, approvePct: 95.34, finalStatusPct: 75.97 },
-            { cmp: 'Jagdalpur', total: 1758, received: 1229, notGen: 525, ownerInvPending: 4, approved: 922, pending: 307, pendingPct: 24.98, approvePct: 75.02, finalStatusPct: 69.91 },
-            { cmp: 'Raipur', total: 1532, received: 1257, notGen: 243, ownerInvPending: 32, approved: 1127, pending: 130, pendingPct: 10.34, approvePct: 89.66, finalStatusPct: 82.05 },
+            { cmp: 'Ambikapur', total: 1704, received: 1102, notGen: 590, ownerInvPending: 12, approved: 1095, pending: 7, pendingPct: 0.64, approvePct: 99.36, finalStatusPct: 64.67 },
+            { cmp: 'Bilaspur', total: 1522, received: 1097, notGen: 399, ownerInvPending: 26, approved: 1086, pending: 11, pendingPct: 1.00, approvePct: 99.00, finalStatusPct: 72.08 },
+            { cmp: 'Durg Bhilainagar', total: 1157, received: 880, notGen: 268, ownerInvPending: 9, approved: 873, pending: 7, pendingPct: 0.80, approvePct: 99.20, finalStatusPct: 76.06 },
+            { cmp: 'Jagdalpur', total: 1758, received: 1232, notGen: 522, ownerInvPending: 4, approved: 1137, pending: 95, pendingPct: 7.71, approvePct: 92.29, finalStatusPct: 70.08 },
+            { cmp: 'Raipur', total: 1532, received: 1260, notGen: 241, ownerInvPending: 31, approved: 1228, pending: 32, pendingPct: 2.54, approvePct: 97.46, finalStatusPct: 82.25 },
           ],
-          total: { cmp: 'Total', total: 7673, received: 5583, notGen: 2004, ownerInvPending: 86, approved: 4986, pending: 597, pendingPct: 10.69, approvePct: 89.31, finalStatusPct: 64.98 },
+          total: { cmp: 'Total', total: 7673, received: 5571, notGen: 2020, ownerInvPending: 82, approved: 5419, pending: 152, pendingPct: 2.73, approvePct: 97.27, finalStatusPct: 70.62 },
           hasNotGen: true,
           hasOwnerInv: true,
         },
@@ -680,7 +709,136 @@
     }
 
     /*************************************************************************
-     * 4. RENDER FUNCTIONS FOR KPIs, INSIGHTS, MATRICES & TABLES
+     * 4. EXCEL WORKBOOK PARSING (SheetJS)
+     *************************************************************************/
+    function handleExcelFile(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['xlsx', 'xls', 'csv'].includes(ext)) {
+        showToast('Invalid File', 'Please upload an Excel (.xlsx, .xls) or CSV file.', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const sheetNames = workbook.SheetNames;
+
+          // 1. Parse Main Sheet if present
+          const mainSheetName = sheetNames.find((n) => n.toLowerCase().includes('main'));
+          if (mainSheetName) {
+            const ws = workbook.Sheets[mainSheetName];
+            const jsonRows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+            if (jsonRows.length) {
+              state.mainSheetRows = jsonRows;
+              state.mainSheetHeaders = Object.keys(jsonRows[0]);
+              state.mainPage = 1;
+              document.getElementById('mainSheetSubtitle').textContent =
+                `Loaded ${fmtNum(jsonRows.length)} records from "${mainSheetName}".`;
+            }
+          }
+
+          // 2. Parse MCN Rcom Bill sheet if present
+          const mcnSheetName = sheetNames.find((n) => n.toLowerCase().includes('mcn'));
+          if (mcnSheetName) {
+            const ws = workbook.Sheets[mcnSheetName];
+            const mcnJson = XLSX.utils.sheet_to_json(ws, { defval: '' });
+            if (mcnJson.length) {
+              state.mcnRows = mcnJson;
+              state.mcnHeaders = Object.keys(mcnJson[0]);
+              document.getElementById('mcnStatusSummary').textContent =
+                `${fmtNum(mcnJson.length)} MCN Rows Loaded`;
+            }
+          }
+
+          // 3. Parse Summery / Summary sheet if present
+          const sumSheetName = sheetNames.find((n) => {
+            const low = n.toLowerCase();
+            return low.includes('summery') || low.includes('summary');
+          });
+          if (sumSheetName) {
+            const ws = workbook.Sheets[sumSheetName];
+            const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+            const parsedRows = [];
+
+            const toNum = (v) => {
+              const n = parseFloat(String(v).replace(/[^0-9.-]/g, ''));
+              return Number.isFinite(n) ? n : 0;
+            };
+
+            for (const row of aoa) {
+              const firstCell = String(row[0] ?? '').trim();
+              const matchedCmp = CMP_LIST.find((c) => firstCell.toLowerCase() === c.toLowerCase());
+              if (matchedCmp) {
+                const total = toNum(row[1]);
+                const received = toNum(row[2]);
+                const notGen = toNum(row[3]);
+                const ownerInvPending = toNum(row[4]);
+                const approved = toNum(row[5]);
+                const pending = toNum(row[6]);
+                const pendingPct = received > 0 ? (pending / received) * 100 : toNum(row[7]);
+                const approvePct = received > 0 ? (approved / received) * 100 : toNum(row[8]);
+                const finalStatusPct = total > 0 ? ((approved + pending) / total) * 100 : toNum(row[9]);
+
+                parsedRows.push({
+                  cmp: matchedCmp,
+                  total,
+                  received,
+                  notGen,
+                  ownerInvPending,
+                  approved,
+                  pending,
+                  pendingPct: Number(pendingPct.toFixed(2)),
+                  approvePct: Number(approvePct.toFixed(2)),
+                  finalStatusPct: Number(finalStatusPct.toFixed(2)),
+                });
+              }
+            }
+
+            if (parsedRows.length > 0) {
+              const tot = parsedRows.reduce(
+                (acc, r) => ({
+                  total: acc.total + r.total,
+                  received: acc.received + r.received,
+                  notGen: acc.notGen + r.notGen,
+                  ownerInvPending: acc.ownerInvPending + r.ownerInvPending,
+                  approved: acc.approved + r.approved,
+                  pending: acc.pending + r.pending,
+                }),
+                { total: 0, received: 0, notGen: 0, ownerInvPending: 0, approved: 0, pending: 0 }
+              );
+
+              state.summaryData['Dec-2026'] = {
+                rows: parsedRows,
+                total: {
+                  cmp: 'Total',
+                  ...tot,
+                  pendingPct: tot.received > 0 ? Number(((tot.pending / tot.received) * 100).toFixed(2)) : 0,
+                  approvePct: tot.received > 0 ? Number(((tot.approved / tot.received) * 100).toFixed(2)) : 0,
+                  finalStatusPct: tot.total > 0 ? Number(((tot.approved / tot.total) * 100).toFixed(2)) : 0,
+                },
+                hasNotGen: true,
+                hasOwnerInv: true,
+              };
+            }
+          }
+
+          document.getElementById('sourceFileName').textContent = file.name;
+          document.getElementById('lastUpdatedTime').textContent = `Uploaded ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`;
+          renderAll();
+          showToast('Workbook Loaded', `Successfully parsed "${file.name}" (${sheetNames.length} sheets).`, 'success');
+        } catch (err) {
+          console.error('Excel parse error:', err);
+          showToast('Parse Error', 'Could not read the Excel file. Please verify the file format.', 'error');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    /*************************************************************************
+     * 5. RENDER FUNCTIONS FOR KPIs, INSIGHTS, MATRICES & TABLES
      *************************************************************************/
     function getActiveRow() {
       const mData = state.summaryData[state.selectedMonth];
@@ -935,7 +1093,6 @@
         .join('');
     }
 
-    // Renders CMP-wise Bill Not Generated counts across all months plus 6-month sum
     function renderNotGenTable() {
       const body = document.getElementById('notGenTableBody');
       if (!body) return;
@@ -971,7 +1128,6 @@
         .join('');
     }
 
-    // Renders CMP-wise Owner Invoice Pending counts across Jul–Dec 2026 plus 6-month total
     function renderOwnerInvTable() {
       const body = document.getElementById('ownerInvTableBody');
       if (!body) return;
@@ -1120,9 +1276,9 @@
         'Upload your Excel workbook to explore, search, and filter all Main Sheet records.';
       document.getElementById('mcnStatusSummary').textContent = '2 MCN Rows Loaded';
       const sourceEl = document.getElementById('sourceFileName');
-      if (sourceEl) sourceEl.textContent = 'Billpro vs IEM Bill Pendency status on date_5.xlsx';
+      if (sourceEl) sourceEl.textContent = 'Billpro vs IEM Bill Pendency status on date.xlsx';
       const lastUpdatedEl = document.getElementById('lastUpdatedTime');
-      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Default Pre-loaded Snapshot (date_5 · Dec-2026)';
+      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Updated Snapshot (Dec-2026)';
 
       document.querySelectorAll('.month-pill').forEach((p) => {
         const isActive = p.dataset.month === state.selectedMonth;
@@ -1132,13 +1288,46 @@
       });
 
       renderAll();
-      showToast('Reset Complete', 'Dashboard restored to default snapshot.', 'info');
+      showToast('Reset Complete', 'Dashboard restored to updated Dec-2026 snapshot.', 'info');
     }
 
     /*************************************************************************
      * 6. EVENT LISTENERS & INITIALIZATION
      *************************************************************************/
     document.addEventListener('DOMContentLoaded', () => {
+      // Drag & Drop Excel Upload
+      const dropZone = document.getElementById('excelDropZone');
+      const fileInput = document.getElementById('excelFileInput');
+
+      dropZone.addEventListener('click', (e) => {
+        if (e.target.closest('label[for="excelFileInput"]') || e.target === fileInput) return;
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleExcelFile(e.target.files[0]);
+          fileInput.value = '';
+        }
+      });
+      ['dragenter', 'dragover'].forEach((evtName) => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('drop-zone-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evtName) => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('drop-zone-active');
+        });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer?.files;
+        if (files && files[0]) handleExcelFile(files[0]);
+      });
+
       // Tab switching
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
