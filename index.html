@@ -110,7 +110,7 @@
             </div>
             <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">
               Source: <span id="sourceFileName" class="font-medium text-slate-700">Billpro vs IEM Bill Pendency status on date.xlsx</span>
-              &bull; <span id="lastUpdatedTime">Updated Snapshot (Dec-2026)</span>
+              &bull; <span id="lastUpdatedTime">Updated Snapshot (19 Dec 2026)</span>
             </p>
           </div>
         </div>
@@ -513,7 +513,7 @@
 
   <script>
     /*************************************************************************
-     * 1. DEFAULT PRE-LOADED DATA (Updated Dec-2026 Snapshot)
+     * 1. DEFAULT PRE-LOADED DATA (Updated Snapshot: 19 Dec 2026)
      *************************************************************************/
     const CMP_LIST = ['Ambikapur', 'Bilaspur', 'Durg Bhilainagar', 'Jagdalpur', 'Raipur'];
     const MONTH_ORDER = ['Jul-2026', 'Aug-2026', 'Sep-2026', 'Oct-2026', 'Nov-2026', 'Dec-2026'];
@@ -522,13 +522,13 @@
       return {
         'Dec-2026': {
           rows: [
-            { cmp: 'Ambikapur', total: 1704, received: 1102, notGen: 590, ownerInvPending: 12, approved: 1095, pending: 7, pendingPct: 0.64, approvePct: 99.36, finalStatusPct: 64.67 },
-            { cmp: 'Bilaspur', total: 1522, received: 1097, notGen: 399, ownerInvPending: 26, approved: 1086, pending: 11, pendingPct: 1.00, approvePct: 99.00, finalStatusPct: 72.08 },
-            { cmp: 'Durg Bhilainagar', total: 1157, received: 880, notGen: 268, ownerInvPending: 9, approved: 873, pending: 7, pendingPct: 0.80, approvePct: 99.20, finalStatusPct: 76.06 },
-            { cmp: 'Jagdalpur', total: 1758, received: 1232, notGen: 522, ownerInvPending: 4, approved: 1137, pending: 95, pendingPct: 7.71, approvePct: 92.29, finalStatusPct: 70.08 },
-            { cmp: 'Raipur', total: 1532, received: 1260, notGen: 241, ownerInvPending: 31, approved: 1228, pending: 32, pendingPct: 2.54, approvePct: 97.46, finalStatusPct: 82.25 },
+            { cmp: 'Ambikapur', total: 1704, received: 1104, notGen: 588, ownerInvPending: 12, approved: 1098, pending: 6, pendingPct: 0.54, approvePct: 99.46, finalStatusPct: 64.79 },
+            { cmp: 'Bilaspur', total: 1522, received: 1099, notGen: 399, ownerInvPending: 24, approved: 1088, pending: 11, pendingPct: 1.00, approvePct: 99.00, finalStatusPct: 72.21 },
+            { cmp: 'Durg Bhilainagar', total: 1157, received: 882, notGen: 268, ownerInvPending: 7, approved: 875, pending: 7, pendingPct: 0.79, approvePct: 99.21, finalStatusPct: 76.23 },
+            { cmp: 'Jagdalpur', total: 1758, received: 1255, notGen: 499, ownerInvPending: 4, approved: 1218, pending: 37, pendingPct: 2.95, approvePct: 97.05, finalStatusPct: 71.39 },
+            { cmp: 'Raipur', total: 1532, received: 1261, notGen: 241, ownerInvPending: 30, approved: 1238, pending: 23, pendingPct: 1.82, approvePct: 98.18, finalStatusPct: 82.31 },
           ],
-          total: { cmp: 'Total', total: 7673, received: 5571, notGen: 2020, ownerInvPending: 82, approved: 5419, pending: 152, pendingPct: 2.73, approvePct: 97.27, finalStatusPct: 70.62 },
+          total: { cmp: 'Total', total: 7673, received: 5601, notGen: 1995, ownerInvPending: 77, approved: 5517, pending: 84, pendingPct: 1.50, approvePct: 98.50, finalStatusPct: 71.90 },
           hasNotGen: true,
           hasOwnerInv: true,
         },
@@ -1278,7 +1278,7 @@
       const sourceEl = document.getElementById('sourceFileName');
       if (sourceEl) sourceEl.textContent = 'Billpro vs IEM Bill Pendency status on date.xlsx';
       const lastUpdatedEl = document.getElementById('lastUpdatedTime');
-      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Updated Snapshot (Dec-2026)';
+      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Updated Snapshot (19 Dec 2026)';
 
       document.querySelectorAll('.month-pill').forEach((p) => {
         const isActive = p.dataset.month === state.selectedMonth;
@@ -1288,7 +1288,7 @@
       });
 
       renderAll();
-      showToast('Reset Complete', 'Dashboard restored to updated Dec-2026 snapshot.', 'info');
+      showToast('Reset Complete', 'Dashboard restored to updated 19 Dec 2026 snapshot.', 'info');
     }
 
     /*************************************************************************
